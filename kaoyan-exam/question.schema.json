@@ -1,0 +1,487 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.local/kaoyan-study-coach/question.schema.json",
+  "title": "Kaoyan practice question",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "exam",
+    "knowledge_points",
+    "score",
+    "prompt",
+    "grading",
+    "answer",
+    "rubric",
+    "explanation",
+    "references"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject",
+        "paper",
+        "section",
+        "question_type",
+        "year_style"
+      ],
+      "properties": {
+        "subject": {
+          "enum": [
+            "math1",
+            "math2",
+            "math3",
+            "english1",
+            "english2",
+            "politics",
+            "408",
+            "other"
+          ]
+        },
+        "paper": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "year_style": {
+          "type": "string",
+          "minLength": 1
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1900
+        },
+        "question_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "material_group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "material_title": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "knowledge_points": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "score": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "suggested_minutes": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "prompt": {
+      "$ref": "#/$defs/blockContainer"
+    },
+    "grading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "manual",
+            "single_choice",
+            "multiple_choice",
+            "exact_text"
+          ]
+        },
+        "normalization": {
+          "enum": [
+            "exact",
+            "trim",
+            "collapse_whitespace",
+            "case_insensitive"
+          ]
+        }
+      }
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visibility",
+        "reference",
+        "accepted_alternatives"
+      ],
+      "properties": {
+        "visibility": {
+          "enum": [
+            "after_submission",
+            "on_request",
+            "always"
+          ]
+        },
+        "reference": {
+          "type": "string"
+        },
+        "accepted_alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "correct_option_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "accepted_texts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "rubric": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion",
+          "points",
+          "evidence"
+        ],
+        "properties": {
+          "criterion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "points": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "partial_credit": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reference_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "evidence_level",
+          "title",
+          "relation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "official_syllabus",
+              "official_question",
+              "official_answer",
+              "official_scoring_reference",
+              "media_report",
+              "publisher_analysis",
+              "institution_analysis",
+              "community_archive",
+              "user_provided"
+            ]
+          },
+          "evidence_level": {
+            "enum": [
+              "primary",
+              "secondary",
+              "unverified"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1900
+          },
+          "locator": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accessed": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "blockContainer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blocks"
+      ],
+      "properties": {
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "shared_material_blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      }
+    },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "content"
+          ],
+          "properties": {
+            "type": {
+              "const": "markdown"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "selection",
+            "options"
+          ],
+          "properties": {
+            "type": {
+              "const": "choice"
+            },
+            "selection": {
+              "enum": [
+                "single",
+                "multiple"
+              ]
+            },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "content"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "content": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "src",
+            "alt"
+          ],
+          "properties": {
+            "type": {
+              "const": "image"
+            },
+            "src": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "caption": {
+              "type": "string"
+            },
+            "license_note": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "columns",
+            "rows"
+          ],
+          "properties": {
+            "type": {
+              "const": "table"
+            },
+            "columns": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/row"
+              }
+            },
+            "caption": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "chart_type",
+            "columns",
+            "rows"
+          ],
+          "properties": {
+            "type": {
+              "const": "chart"
+            },
+            "chart_type": {
+              "enum": [
+                "bar",
+                "line",
+                "pie"
+              ]
+            },
+            "columns": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "string"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/row"
+              }
+            },
+            "caption": {
+              "type": "string"
+            },
+            "unit": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "row": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ]
+      }
+    }
+  }
+}

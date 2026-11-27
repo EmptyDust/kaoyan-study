@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>考研复习 · 练习台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/vendor/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="/vendor/markdown-it-texmath/css/texmath.css">
+</head>
+<body>
+  <div class="shell">
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">EXAM PRACTICE</div><h1 id="page-title">练习台</h1></div>
+        <div class="top-actions">
+          <a class="utility-link" href="/local-materials.html">本地资料</a>
+          <div class="paper-picker"><span>当前试卷</span><button id="open-paper-library" class="paper-switch" type="button" aria-haspopup="dialog" aria-controls="paper-library-dialog" disabled><span id="current-paper-label">加载题库…</span><span class="paper-switch-action">切换试卷 ⇄</span></button><select id="paper-select" hidden aria-hidden="true"></select></div>
+          <button class="utility-link view-toggle" data-view="sources"><span aria-hidden="true">↗</span> 真题与阅卷依据</button>
+          <span class="save-state"><span class="save-dot"></span><span id="save-state">本地自动保存</span></span>
+          <button id="new-session" class="button button-outline" title="另建一份空白答卷，原答卷保留在答卷记录中"><span>＋</span> 新建练习</button>
+        </div>
+      </header>
+
+      <section id="practice-view">
+        <section class="paper-overview" aria-label="试卷概览">
+          <h2 id="paper-name"></h2>
+          <p id="paper-summary"></p>
+        </section>
+        <div class="workspace-grid">
+          <section class="paper-panel">
+            <div class="paper-head">
+              <div><div class="eyebrow" id="question-kicker">加载题目…</div><h2 id="question-title">题目</h2></div>
+              <div class="question-tools"><span class="score-chip" id="score-chip">— 分</span><span id="wrong-question" class="wrong-badge" hidden title="上次交卷时，本题客观判分错误；修改后需重新交卷更新">✕ 答错</span><button id="mark-question" class="mark-button" aria-pressed="false" title="标记为不熟练，方便后续复习">☆ 标记不熟练</button><button id="prev-question" class="icon-button" title="上一题" aria-label="上一题">←</button><button id="next-question" class="icon-button" title="下一题" aria-label="下一题">→</button></div>
+            </div>
+            <p id="section-instructions" class="section-instructions"></p>
+            <div class="progress-row"><div class="progress-track"><span id="progress-fill"></span></div><span id="question-count">0 / 0</span></div>
+            <article id="question-body" class="question-body"></article>
+            <div id="written-answer-area" hidden>
+              <div class="answer-head"><label for="answer-input" id="answer-label">我的作答</label><span id="word-count" class="muted">0 字</span></div>
+              <textarea id="answer-input" rows="8" placeholder="写下你的推导、分析或答案。支持逐题修改。"></textarea>
+              <div class="answer-foot"><span>文字与图片会自动保存到当前题目。</span></div>
+              <section id="image-drop-zone" class="image-drop-zone" tabindex="0" aria-label="答题图片区域，可拖入或粘贴图片">
+                <div class="image-upload-head"><strong>答题图片</strong><button id="upload-image" class="text-button">选择图片</button><input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden></div>
+                <p class="image-upload-note">将图片拖入作答区域，或直接粘贴截图。支持 PNG、JPG、WebP，每张不超过 8 MB。</p>
+                <p id="upload-status" class="upload-status" role="status" aria-live="polite" hidden></p>
+                <button id="retry-image-upload" class="text-button" hidden>重试未保存图片</button>
+                <div id="image-list" class="image-list" aria-live="polite"></div>
+              </section>
+            </div>
+          </section>
+
+          <aside class="rail">
+            <section id="practice-navigation" class="rail-section"><div class="rail-title">本次练习</div><div class="mark-filter"><span id="marked-count">已标记 0 题</span><button id="marks-only" class="text-button" aria-pressed="false">只看标记</button></div><div id="question-list" class="question-list"></div></section>
+            <section id="timer-panel" class="rail-section timer-panel"><div class="timer-heading"><span class="rail-title">本次用时</span><button id="timer-collapse" class="text-button" aria-expanded="true" aria-controls="timer-content">收起</button></div><div id="timer-content"><span id="timer-status" class="muted">未开始</span><output id="practice-timer" class="timer-value" role="timer" aria-live="off" aria-label="本次练习用时">00:00:00</output><div class="timer-actions"><button id="timer-toggle" class="button button-primary">开始</button><button id="timer-reset" class="button button-outline">重置</button></div><p class="session-note">收起后继续计时；切换答卷或交卷时自动暂停。</p></div></section>
+            <section id="submission-panel" class="submit-box"><div><strong>交卷</strong><p>保存作答和原图，生成后续阅卷文件。</p></div><button id="submit-exam" class="button button-primary">提交并生成阅卷文件 <span>→</span></button><button id="withdraw-exam" class="button button-outline" hidden>撤回交卷</button><p id="submission-status" role="status"></p><a id="answer-file-link" class="file-link" hidden></a></section>
+            <section id="session-history" class="rail-section"><label class="rail-title session-label" for="session-select">答卷记录</label><select id="session-select" aria-label="选择本卷答题记录"></select><p class="session-note">切换试卷或答卷前自动保存；返回试卷时恢复上次记录。新建练习会另建空白答卷，旧记录仍保留。</p></section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="sources-view" hidden>
+        <div class="source-intro"><div class="eyebrow">REFERENCE LIBRARY</div><h2>真题索引与评分证据</h2><p>记录公开题库覆盖、来源类型和可信度。社区整理可用于定位题目；正式评分以对应试题的评分参考为先。</p></div>
+        <div id="source-groups" class="source-groups"></div>
+        <div class="grading-note"><strong>阅卷口径</strong><p>目前公开资料多为试题、参考答案或历史案例，并不等于内部统一细则。系统对客观题按答案自动计分；主观题由 Codex 对照该题评分蓝图逐点批改，评分依据不足时标注估分与置信边界。</p></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="paper-library-dialog" class="paper-library-dialog" aria-labelledby="paper-library-heading">
+    <div class="paper-library-content">
+      <header class="paper-library-header"><div><div class="eyebrow">练习台</div><h2 id="paper-library-heading">试卷库</h2></div><button id="close-paper-library" class="library-close" type="button" aria-label="关闭试卷库">×</button><p id="library-current-paper"></p></header>
+      <div class="paper-library-tools">
+        <label class="library-search-field"><span aria-hidden="true">⌕</span><input id="library-search" type="search" placeholder="搜索年份或卷名，如 2025、极限" aria-label="搜索试卷" autocomplete="off" autofocus></label>
+        <div id="library-subjects" class="library-subjects" role="group" aria-label="按科目筛选"></div>
+        <div class="library-filter-line"><label for="library-type">类型 <select id="library-type"></select></label><span id="library-result-count" role="status"></span></div>
+      </div>
+      <div class="paper-library-body"><div id="library-results" role="group" aria-label="试卷列表"></div></div>
+      <div class="library-pagination"><span id="library-page-count"></span><div><button id="library-previous" class="library-page-button" type="button" aria-label="试卷列表上一页">←</button><button id="library-next" class="library-page-button" type="button" aria-label="试卷列表下一页">→</button></div></div>
+      <footer class="paper-library-footer"><div class="library-selection"><span>选择的试卷</span><strong id="library-selected-title" aria-live="polite"></strong></div><button id="library-choose" class="button button-primary" type="button">选用这套 →</button><p id="library-error" role="alert" hidden></p></footer>
+    </div>
+  </dialog>
+  <dialog id="submit-dialog"><div class="dialog-content"><div class="eyebrow">SUBMISSION SAVED</div><h2>答卷文件已生成</h2><p id="submit-summary"></p><div id="grading-summary" class="grading-summary"></div><div class="dialog-actions"><button id="close-dialog" class="button button-outline">继续查看答卷</button><button id="copy-path" class="button button-outline">复制文件路径</button><button id="copy-grading-prompt" class="button button-primary">复制阅卷请求</button></div></div></dialog>
+  <script src="/vendor/markdown-it/dist/markdown-it.min.js"></script>
+  <script src="/vendor/katex/dist/katex.min.js"></script>
+  <script src="/vendor/markdown-it-texmath/texmath.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
