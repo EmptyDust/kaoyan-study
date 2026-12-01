@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "publication-manifest.json"
-PRIVATE_PARTS = {".git", ".local", "bank", "sessions", "resources", "papers", "paper",
+PRIVATE_PARTS = {".git", ".local", "bank", "sessions", "resources", "papers", "paper", "kaoyan-exam",
                  "附件", "原图", "题目整理", "chengxiaoyu", "diagnostics", "tmp"}
 TEXT_SUFFIXES = {".md", ".py", ".json", ".html", ".css", ".js", ".mjs", ".yml", ".yaml", ".txt"}
 PATTERNS = {
@@ -74,10 +74,6 @@ def main():
             errors.append(f"oversized file: {path}")
         if data.startswith((b"%PDF-", b"PK\x03\x04", b"\x89PNG", b"\xff\xd8\xff")):
             errors.append(f"paper, image or archive signature: {path}")
-        is_font = (path.startswith("kaoyan-exam/public/vendor/katex/dist/fonts/")
-                   and PurePosixPath(path).suffix in {".ttf", ".woff", ".woff2"})
-        if is_font:
-            continue
         if PurePosixPath(path).suffix not in TEXT_SUFFIXES and path not in {".gitignore"} and PurePosixPath(path).name != "LICENSE":
             errors.append(f"unapproved file type: {path}")
         try:

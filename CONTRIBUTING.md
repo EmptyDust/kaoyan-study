@@ -10,9 +10,10 @@
 
 ```sh
 python3 tools/check_publish.py
-python3 -m unittest discover -s kaoyan-exam/tests -v
 ```
 
 检查器读取 Git 暂存区的实际内容；只修改工作区、没有重新暂存，不能通过旧暂存内容判断修改是否安全。需要检查已有提交时使用 `python3 tools/check_publish.py --tree HEAD`。
 
 `.gitignore` 用于避免意外暂存，精确文件清单和 CI 用于复核已经进入版本控制的文件。自动检查不能判断所有文字题面、授权和个人信息，人工审阅仍需保留。
+
+考研 Exam 的开发、通用测试与发布在[独立项目](https://github.com/EmptyDust/kaoyan-exam)中进行；本仓库只维护索引，不再收录练习台实现或渲染依赖。

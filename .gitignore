@@ -10,7 +10,6 @@
 !/research/
 !/tools/
 !/visualizations/
-!/kaoyan-exam/
 
 # Reviewed text and visualization directories.
 /docs/**
@@ -31,38 +30,8 @@
 !/tools/check_publish.py
 !/tools/export_marginpkg_to_obsidian.py
 
-# The runner's data, generated papers and import/build scripts stay local.
-/kaoyan-exam/*
-!/kaoyan-exam/README.md
-!/kaoyan-exam/server.py
-!/kaoyan-exam/question.schema.json
-!/kaoyan-exam/public/
-!/kaoyan-exam/tests/
-/kaoyan-exam/public/*
-!/kaoyan-exam/public/index.html
-!/kaoyan-exam/public/app.js
-!/kaoyan-exam/public/styles.css
-!/kaoyan-exam/public/local-materials.html
-!/kaoyan-exam/public/vendor/
-/kaoyan-exam/public/vendor/**
-!/kaoyan-exam/public/vendor/**/
-!/kaoyan-exam/public/vendor/katex/LICENSE
-!/kaoyan-exam/public/vendor/katex/dist/katex.min.css
-!/kaoyan-exam/public/vendor/katex/dist/katex.min.js
-!/kaoyan-exam/public/vendor/katex/dist/fonts/*.ttf
-!/kaoyan-exam/public/vendor/katex/dist/fonts/*.woff
-!/kaoyan-exam/public/vendor/katex/dist/fonts/*.woff2
-!/kaoyan-exam/public/vendor/markdown-it/LICENSE
-!/kaoyan-exam/public/vendor/markdown-it/dist/markdown-it.min.js
-!/kaoyan-exam/public/vendor/markdown-it-texmath/license.txt
-!/kaoyan-exam/public/vendor/markdown-it-texmath/css/texmath.css
-!/kaoyan-exam/public/vendor/markdown-it-texmath/texmath.js
-/kaoyan-exam/tests/*
-!/kaoyan-exam/tests/test_answer_images.py
-!/kaoyan-exam/tests/test_local_papers.py
-!/kaoyan-exam/tests/test_session_restore.py
-!/kaoyan-exam/tests/test_study_tools.py
-!/kaoyan-exam/tests/test_submission_withdraw.py
+# The practice app is maintained in its own repository.
+/kaoyan-exam
 
 # Apply even inside published directories.
 .DS_Store

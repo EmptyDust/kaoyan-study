@@ -12,23 +12,17 @@
 | 政治：课程与复习安排 | [政治](study/politics/README.md) |
 | 学习状态、证据记录与计划维护 | [复习方法](study/methods/README.md) |
 | 数学题型与统计来源调查 | [调研报告](research/README.md) |
-| 本地作答、图片上传、计时与标记工具 | [考研练习台](kaoyan-exam/README.md) |
+| 本地作答、图片上传、计时与标记工具 | [考研 Exam 独立项目](docs/kaoyan-exam.md) |
 | MarginNote 笔记导出、发布检查 | [辅助脚本](tools/README.md) |
 | 空间直线投影的交互演示 | [可视化说明](visualizations/README.md) |
 
 ## 使用方式
 
-笔记可以直接在 GitHub 阅读。需要运行练习台时，安装 Python 3.10 或更新版本，在仓库根目录执行：
-
-```sh
-python3 kaoyan-exam/server.py
-```
-
-浏览器打开 <http://127.0.0.1:8765/>。首次克隆时题库为空，可按[题目格式](kaoyan-exam/question.schema.json)在本机准备自己的题目。
+笔记可以直接在 GitHub 阅读。考研 Exam 练习台已拆分为独立项目：[EmptyDust/kaoyan-exam](https://github.com/EmptyDust/kaoyan-exam)。启动说明、题目格式与功能更新请查看该项目，本仓库仅保留[索引入口](docs/kaoyan-exam.md)。
 
 ## 内容边界
 
-公开仓库不收录试卷、题库、题面转录、答案册、商业课程讲义及其附件，也不包含原始答题图片、个人会话、密钥或本机配置。练习台源码与资料分离，本机题库和作答数据由 `.gitignore` 排除。
+公开仓库不收录试卷、题库、题面转录、答案册、商业课程讲义及其附件，也不包含原始答题图片、个人会话、密钥或本机配置。练习台程序在独立仓库维护，本机题库和作答数据不随任一公开仓库发布。
 
 首批收录 28 篇公开笔记与报告副本。原始学习材料保留在本机，公开副本清理了个人路径、联系方式和内部记录编号；未公开资料的链接以文字说明代替。完整范围见[公开说明](docs/publication.md)。
 
@@ -36,4 +30,4 @@ python3 kaoyan-exam/server.py
 
 ## 维护
 
-新文件需经过内容审阅并登记到精确发布清单，提交前运行发布检查。具体步骤见[维护约定](CONTRIBUTING.md)。第三方组件保留各自许可证。
+新文件需经过内容审阅并登记到精确发布清单，提交前运行发布检查。具体步骤见[维护约定](CONTRIBUTING.md)。
